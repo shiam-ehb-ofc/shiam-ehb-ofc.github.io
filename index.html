@@ -419,6 +419,7 @@
             height: 100%;
             align-items: center;
             justify-content: center;
+            background: radial-gradient(circle at 30% 25%, rgba(129, 140, 248, 0.35), rgba(15, 16, 26, 0.96));
             font-size: 42px;
             font-weight: 800;
             color: #ffffff;
@@ -973,7 +974,7 @@
                     <!-- Left Hero Profile Card -->
                     <article class="bento-card hero-bento-card anim-card stagger-2">
                         <div class="portrait-frame">
-                            <img src="55420.jpg" alt="Shiam Hossain Jidan" onerror="this.style.display='none'; document.getElementById('portraitFallback').style.display='flex';">
+                            <img id="heroPortraitImg" src="./55420.jpg" alt="Shiam Hossain Jidan" loading="eager" decoding="async" onload="this.style.opacity='1';" onerror="handlePortraitFallback(this);">
                             <div class="portrait-fallback" id="portraitFallback">SG</div>
                         </div>
 
@@ -1609,6 +1610,30 @@
                 }
             });
         })();
+
+        /* Smart Portrait Loader with Relative Path Retry & Monogram Fallback */
+        function handlePortraitFallback(imgEl) {
+            if (!imgEl) return;
+            var fallbackEl = document.getElementById('portraitFallback');
+            var step = parseInt(imgEl.getAttribute('data-retry-step') || '0', 10);
+
+            if (step === 0) {
+                imgEl.setAttribute('data-retry-step', '1');
+                imgEl.src = '55420.jpg';
+                return;
+            }
+
+            if (step === 1) {
+                imgEl.setAttribute('data-retry-step', '2');
+                imgEl.src = './55420.jpg?v=' + Date.now();
+                return;
+            }
+
+            imgEl.style.display = 'none';
+            if (fallbackEl) {
+                fallbackEl.style.display = 'flex';
+            }
+        }
     </script>
 </body>
 </html>
